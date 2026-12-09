@@ -29,6 +29,10 @@ import AdminLogin from './pages/admin/AdminLogin';
 import AdminOverview from './pages/admin/AdminOverview';
 import AdminNetwork from './pages/admin/AdminNetwork';
 import AdminFleet from './pages/admin/AdminFleet';
+import AdminTrips from './pages/admin/AdminTrips';
+import AdminTripDetail from './pages/admin/AdminTripDetail';
+import AdminStaff from './pages/admin/AdminStaff';
+import AdminActivity from './pages/admin/AdminActivity';
 
 export default function App() {
   return (
@@ -41,6 +45,13 @@ export default function App() {
             <Route index element={<AdminOverview />} />
             <Route path="network" element={<AdminNetwork />} />
             <Route path="fleet" element={<AdminFleet />} />
+            <Route path="trips" element={<AdminTrips />} />
+            <Route path="trips/:id" element={<AdminTripDetail />} />
+            <Route element={<AdminRoute roles={['admin']} />}>
+              <Route path="staff" element={<AdminStaff />} />
+              <Route path="activity" element={<AdminActivity />} />
+            </Route>
+            <Route path="*" element={<Placeholder title="Page not found" note="That admin page doesn't exist." />} />
           </Route>
         </Route>
       </Route>
