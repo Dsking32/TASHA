@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Outlet, Routes, Route } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import ProtectedRoute from './components/ProtectedRoute';
 
@@ -22,9 +22,25 @@ import Profile from './pages/Profile';
 import Placeholder from './pages/Placeholder';
 import ManageBooking from './pages/ManageBooking';
 
+import { AdminAuthProvider } from './context/AdminAuthContext';
+import AdminLayout from './components/admin/AdminLayout';
+import AdminRoute from './components/admin/AdminRoute';
+import AdminLogin from './pages/admin/AdminLogin';
+import AdminOverview from './pages/admin/AdminOverview';
+
 export default function App() {
   return (
     <Routes>
+      {/* Admin panel: its own sign-in and layout */}
+      <Route path="/admin" element={<AdminAuthProvider><Outlet /></AdminAuthProvider>}>
+        <Route path="login" element={<AdminLogin />} />
+        <Route element={<AdminRoute />}>
+          <Route element={<AdminLayout />}>
+            <Route index element={<AdminOverview />} />
+          </Route>
+        </Route>
+      </Route>
+
       <Route element={<Layout />}>
         {/* Public */}
         <Route path="/" element={<Home />} />

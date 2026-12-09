@@ -61,6 +61,15 @@ html {
   }
 }
 
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 /* Hero photo drifts slowly — gives the still image a sense of travel */
 @keyframes ken-burns {
   from { transform: scale(1.12) translate3d(-1.5%, 0, 0); }
