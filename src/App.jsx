@@ -27,6 +27,8 @@ import AdminLayout from './components/admin/AdminLayout';
 import AdminRoute from './components/admin/AdminRoute';
 import AdminLogin from './pages/admin/AdminLogin';
 import AdminOverview from './pages/admin/AdminOverview';
+import AdminNetwork from './pages/admin/AdminNetwork';
+import AdminFleet from './pages/admin/AdminFleet';
 
 export default function App() {
   return (
@@ -37,6 +39,8 @@ export default function App() {
         <Route element={<AdminRoute />}>
           <Route element={<AdminLayout />}>
             <Route index element={<AdminOverview />} />
+            <Route path="network" element={<AdminNetwork />} />
+            <Route path="fleet" element={<AdminFleet />} />
           </Route>
         </Route>
       </Route>
