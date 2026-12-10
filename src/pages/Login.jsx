@@ -3,9 +3,11 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import Field from '../components/ui/Field';
 import Button from '../components/ui/Button';
-import AuthShell from '../components/layout/AuthShell';
+import AuthShell from '../components/layout/AuthShell';
+import usePageMeta from '../hooks/usePageMeta';
 
 export default function Login() {
+  usePageMeta({ title: 'Sign in | TASHA', path: '/login' });
   const { login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();

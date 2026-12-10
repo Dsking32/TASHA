@@ -3,7 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Bus, Wallet, Ticket, Search, Plus, ChevronRight } from 'lucide-react';
 import { getMyBookings } from '../api/trips';
 import Button from '../components/ui/Button';
-import { bookingStatusStyle, bookingStatusLabel } from '../constants/bookingStatus';
+import { bookingStatusStyle, bookingStatusLabel } from '../constants/bookingStatus';
+import usePageMeta from '../hooks/usePageMeta';
 
 const STATUS_TABS = [
   { value: '', label: 'All' },
@@ -28,6 +29,7 @@ function money(n) {
 }
 
 export default function MyBookings() {
+  usePageMeta({ title: 'My bookings | TASHA', noindex: true });
   const navigate = useNavigate();
   const [bookings, setBookings] = useState([]);
   const [status, setStatus] = useState('');

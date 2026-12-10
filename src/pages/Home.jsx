@@ -18,7 +18,20 @@ import UpcomingDepartures from '../components/home/UpcomingDepartures';
 import LiquidGlass from '../components/ui/LiquidGlass';
 import Reveal from '../components/ui/Reveal';
 import Scribble from '../components/ui/Scribble';
-import { img, PHOTOS } from '../constants/images';
+import { img, PHOTOS } from '../constants/images';
+import usePageMeta from '../hooks/usePageMeta';
+import { SITE_URL } from '../utils/seo';
+
+const ORG_JSONLD = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'TASHA Nigeria Limited',
+  alternateName: 'TASHA',
+  url: `${SITE_URL}/`,
+  logo: `${SITE_URL}/pwa-512x512.png`,
+  email: 'support@tashaxpress.com',
+  areaServed: 'NG',
+};
 
 // Mirrors the cities the backend serves (database/seeders/LocationSeeder.php).
 const CITIES = ['Kano', 'Kaduna', 'Katsina', 'Maiduguri, Borno', 'Yola', 'Bauchi', 'Sokoto', 'Abuja', 'Lagos'];
@@ -57,6 +70,7 @@ function CityMarquee() {
 }
 
 export default function Home() {
+  usePageMeta({ path: '/', jsonLd: ORG_JSONLD });
   return (
     <div className="overflow-x-clip">
       {/* ── Hero ─────────────────────────────────────────────── */}

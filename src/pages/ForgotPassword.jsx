@@ -3,9 +3,11 @@ import { Link, useNavigate } from 'react-router-dom';
 import { forgotPassword } from '../api/auth';
 import Field from '../components/ui/Field';
 import Button from '../components/ui/Button';
-import AuthShell from '../components/layout/AuthShell';
+import AuthShell from '../components/layout/AuthShell';
+import usePageMeta from '../hooks/usePageMeta';
 
 export default function ForgotPassword() {
+  usePageMeta({ title: 'Reset your password | TASHA', noindex: true });
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [errors, setErrors] = useState({});

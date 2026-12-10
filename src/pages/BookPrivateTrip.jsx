@@ -9,9 +9,11 @@ import PageHeader from '../components/ui/PageHeader';
 import CheckoutGate from '../components/booking/CheckoutGate';
 import useCheckoutStage from '../hooks/useCheckoutStage';
 import { useAuth } from '../context/AuthContext';
-import { guestBookings } from '../utils/guestBookings';
+import { guestBookings } from '../utils/guestBookings';
+import usePageMeta from '../hooks/usePageMeta';
 
 export default function BookPrivateTrip() {
+  usePageMeta({ title: 'Hire a whole bus | TASHA', noindex: true });
   const { scheduleId } = useParams();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();

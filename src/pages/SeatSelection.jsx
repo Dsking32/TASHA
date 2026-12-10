@@ -3,7 +3,8 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Check, Info } from 'lucide-react';
 import { getBookingDetail, getScheduleSeats, assignSeats } from '../api/trips';
 import Button from '../components/ui/Button';
-import PageHeader from '../components/ui/PageHeader';
+import PageHeader from '../components/ui/PageHeader';
+import usePageMeta from '../hooks/usePageMeta';
 
 /*
  * Seat layouts for the TASHA fleet, front to back. Nigeria drives on the
@@ -98,6 +99,7 @@ function Legend() {
 }
 
 export default function SeatSelection() {
+  usePageMeta({ title: 'Choose your seats | TASHA', noindex: true });
   const { id } = useParams();
   const navigate = useNavigate();
 

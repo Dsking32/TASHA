@@ -4,7 +4,8 @@ import { searchTrips } from '../api/trips';
 import { ArrowRight, Armchair, Bus, CalendarDays, Flag, MapPin, Pencil, Users } from 'lucide-react';
 import Reveal from '../components/ui/Reveal';
 import { img, PHOTOS } from '../constants/images';
-import { formatDuration, nearText } from '../utils/places';
+import { formatDuration, nearText } from '../utils/places';
+import usePageMeta from '../hooks/usePageMeta';
 
 const BOOKING_TYPE_LABEL = {
   individual: 'Seats on a shared bus',
@@ -19,6 +20,7 @@ function formatDay(dateStr) {
 }
 
 export default function SearchResults() {
+  usePageMeta({ title: 'Bus search results | TASHA', noindex: true });
   const [params] = useSearchParams();
   const [schedules, setSchedules] = useState([]);
   const [loading, setLoading] = useState(true);

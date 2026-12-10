@@ -49,3 +49,7 @@ export function vehiclePhoto(vehicle) {
   const model = `${vehicle?.make || ''} ${vehicle?.model || ''}`.toLowerCase();
   return model.includes('sienna') ? PHOTOS.sienna : PHOTOS.hiace;
 }
+
+// A city photo for route banners and share previews, where we have one.
+const CITY_PHOTOS = { abuja: PHOTOS.abujaInterchange, lagos: PHOTOS.lagosBridge, kano: PHOTOS.durbar };
+export const cityPhoto = (name) => CITY_PHOTOS[name?.toLowerCase()] || PHOTOS.hero;

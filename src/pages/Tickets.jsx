@@ -4,7 +4,8 @@ import { getTicketData, checkIn, shareRide, getBookingDetail, getScheduleSeats }
 import { buildShareUrl } from '../utils/shareUrl';
 import TicketCard from '../components/ui/TicketCard';
 import Button from '../components/ui/Button';
-import PageHeader from '../components/ui/PageHeader';
+import PageHeader from '../components/ui/PageHeader';
+import usePageMeta from '../hooks/usePageMeta';
 
 // Confirmed shape (see trips.js getTicketData comment). `route` comes back
 // as a single formatted string like "Kano → Abuja", not a from/to object.
@@ -31,6 +32,7 @@ function normalizeTicket(t) {
 }
 
 export default function Tickets() {
+  usePageMeta({ title: 'Your tickets | TASHA', noindex: true });
   const { id } = useParams();
   const [tickets, setTickets] = useState(null);
   const [notice, setNotice] = useState('');

@@ -3,9 +3,11 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { verifyEmail, sendVerificationToken } from '../api/auth';
 import Field from '../components/ui/Field';
 import Button from '../components/ui/Button';
-import AuthShell from '../components/layout/AuthShell';
+import AuthShell from '../components/layout/AuthShell';
+import usePageMeta from '../hooks/usePageMeta';
 
 export default function VerifyEmail() {
+  usePageMeta({ title: 'Verify your email | TASHA', noindex: true });
   const location = useLocation();
   const navigate = useNavigate();
   const [email, setEmail] = useState(location.state?.email || '');

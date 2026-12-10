@@ -39,6 +39,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/routes" className="transition-colors hover:text-sky">
+                  Bus routes and prices
+                </Link>
+              </li>
+              <li>
                 <Link
                   to={isAuthed ? '/dashboard/bookings' : '/manage-booking'}
                   className="transition-colors hover:text-sky"
