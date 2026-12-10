@@ -55,6 +55,8 @@ export function AuthProvider({ children }) {
       // Prevent a stale booking id from an abandoned payment leaking into
       // whoever uses this browser next (relevant on shared/public devices).
       sessionStorage.removeItem('tasha_pending_payment_booking_id');
+      // Tickets kept for offline use belong to this account: drop them too.
+      if ('caches' in window) caches.delete('tasha-tickets');
     }
   };
 

@@ -1,4 +1,5 @@
-import { Outlet, Routes, Route } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
+import { Routes, Route } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import ProtectedRoute from './components/ProtectedRoute';
 
@@ -22,39 +23,30 @@ import Profile from './pages/Profile';
 import Placeholder from './pages/Placeholder';
 import ManageBooking from './pages/ManageBooking';
 
-import { AdminAuthProvider } from './context/AdminAuthContext';
-import AdminLayout from './components/admin/AdminLayout';
-import AdminRoute from './components/admin/AdminRoute';
-import AdminLogin from './pages/admin/AdminLogin';
-import AdminOverview from './pages/admin/AdminOverview';
-import AdminNetwork from './pages/admin/AdminNetwork';
-import AdminFleet from './pages/admin/AdminFleet';
-import AdminTrips from './pages/admin/AdminTrips';
-import AdminTripDetail from './pages/admin/AdminTripDetail';
-import AdminStaff from './pages/admin/AdminStaff';
-import AdminActivity from './pages/admin/AdminActivity';
+// The admin panel is its own bundle: passengers never download it.
+const AdminApp = lazy(() => import('./pages/admin/AdminApp'));
+
+function AdminLoading() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-paper-dim text-sm font-semibold text-slate">
+      <span className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-danfo border-t-transparent" />
+      Loading admin…
+    </div>
+  );
+}
 
 export default function App() {
   return (
     <Routes>
-      {/* Admin panel: its own sign-in and layout */}
-      <Route path="/admin" element={<AdminAuthProvider><Outlet /></AdminAuthProvider>}>
-        <Route path="login" element={<AdminLogin />} />
-        <Route element={<AdminRoute />}>
-          <Route element={<AdminLayout />}>
-            <Route index element={<AdminOverview />} />
-            <Route path="network" element={<AdminNetwork />} />
-            <Route path="fleet" element={<AdminFleet />} />
-            <Route path="trips" element={<AdminTrips />} />
-            <Route path="trips/:id" element={<AdminTripDetail />} />
-            <Route element={<AdminRoute roles={['admin']} />}>
-              <Route path="staff" element={<AdminStaff />} />
-              <Route path="activity" element={<AdminActivity />} />
-            </Route>
-            <Route path="*" element={<Placeholder title="Page not found" note="That admin page doesn't exist." />} />
-          </Route>
-        </Route>
-      </Route>
+      {/* Admin panel: its own sign-in, layout and bundle */}
+      <Route
+        path="/admin/*"
+        element={
+          <Suspense fallback={<AdminLoading />}>
+            <AdminApp />
+          </Suspense>
+        }
+      />
 
       <Route element={<Layout />}>
         {/* Public */}
