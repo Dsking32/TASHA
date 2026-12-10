@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 
 const svg = await readFile(new URL('../public/favicon.svg', import.meta.url));
 const white = { r: 255, g: 255, b: 255, alpha: 1 };
-const clear = { r: 255, g: 255, b: 255, alpha: 0 };
+const clear = { r: 255, g: 255, b: 255, alpha: 0 }; // around the bus before it's placed on white
 
 // size: final square size; padding: share of the side left empty around the bus.
 async function icon(file, size, padding, background) {
@@ -20,10 +20,14 @@ async function icon(file, size, padding, background) {
     .toFile(new URL(`../public/${file}`, import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1'));
 }
 
-await icon('pwa-64x64.png', 64, 0.06, clear);
-await icon('pwa-192x192.png', 192, 0.06, white);
-await icon('pwa-512x512.png', 512, 0.06, white);
+// Every browser gets the same icon: the bus on white with room around it,
+// so Safari, Chrome and the iPhone's rounded corners all show the same thing.
+// (A see-through background turns black on iPhone, so none are transparent.)
+const PADDING = 0.12;
+await icon('pwa-64x64.png', 64, PADDING, white);
+await icon('pwa-192x192.png', 192, PADDING, white);
+await icon('pwa-512x512.png', 512, PADDING, white);
+await icon('apple-touch-icon-180x180.png', 180, PADDING, white);
 // Android crops maskable icons to a circle: keep the bus inside the middle 60%.
 await icon('maskable-icon-512x512.png', 512, 0.2, white);
-await icon('apple-touch-icon-180x180.png', 180, 0.12, white);
 console.log('Icons written to public/');

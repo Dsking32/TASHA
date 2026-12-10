@@ -52,8 +52,8 @@ export default function InstallPrompt() {
     window.addEventListener('appinstalled', onInstalled);
     setIos(isIosSafari());
 
-    // Let people see the page first; the card slides in after a short while.
-    const timer = setTimeout(() => setReady(true), 8000);
+    // A short pause so the page has drawn before the card slides in.
+    const timer = setTimeout(() => setReady(true), 2000);
     return () => {
       window.removeEventListener('beforeinstallprompt', onPrompt);
       window.removeEventListener('appinstalled', onInstalled);
