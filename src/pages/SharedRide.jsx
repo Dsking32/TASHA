@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { getSharedRide } from '../api/trips';
+import { getSharedRide } from '../api/trips';
+import usePageMeta from '../hooks/usePageMeta';
 
 export default function SharedRide() {
+  usePageMeta({ title: 'Shared trip | TASHA', noindex: true });
   const { token } = useParams();
   const [trip, setTrip] = useState(null);
   const [error, setError] = useState('');

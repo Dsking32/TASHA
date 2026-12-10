@@ -5,13 +5,15 @@ import { lookupGuestBooking } from '../api/trips';
 import Field from '../components/ui/Field';
 import Button from '../components/ui/Button';
 import AuthShell from '../components/layout/AuthShell';
-import { guestBookings } from '../utils/guestBookings';
+import { guestBookings } from '../utils/guestBookings';
+import usePageMeta from '../hooks/usePageMeta';
 
 /**
  * Guests (no account) find their booking with its reference and the email
  * used when booking. Bookings already opened on this device are listed too.
  */
 export default function ManageBooking() {
+  usePageMeta({ title: 'Find your booking | TASHA', description: 'Open your TASHA bus booking with your booking reference and email or phone number. View tickets, check in or change your trip.', path: '/manage-booking' });
   const navigate = useNavigate();
   const [form, setForm] = useState({ reference: '', email: '' });
   const [errors, setErrors] = useState({});

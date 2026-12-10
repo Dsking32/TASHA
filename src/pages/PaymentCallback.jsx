@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { verifyPayment, getBookingDetail } from '../api/trips';
 import Button from '../components/ui/Button';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/AuthContext';
+import usePageMeta from '../hooks/usePageMeta';
 
 const STATUS_COPY = {
   confirmed: {
@@ -28,6 +29,7 @@ const STATUS_COPY = {
 };
 
 export default function PaymentCallback() {
+  usePageMeta({ title: 'Confirming payment | TASHA', noindex: true });
   const { isAuthed } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();

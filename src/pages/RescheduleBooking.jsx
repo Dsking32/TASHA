@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { getRescheduleOptions, initiateReschedule } from '../api/trips';
 import Button from '../components/ui/Button';
-import PageHeader from '../components/ui/PageHeader';
+import PageHeader from '../components/ui/PageHeader';
+import usePageMeta from '../hooks/usePageMeta';
 
 function money(n) {
   const num = Number(n);
@@ -10,6 +11,7 @@ function money(n) {
 }
 
 export default function RescheduleBooking() {
+  usePageMeta({ title: 'Change your trip | TASHA', noindex: true });
   const { id } = useParams();
   const navigate = useNavigate();
 

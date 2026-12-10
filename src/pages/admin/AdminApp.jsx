@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import { AdminAuthProvider } from '../../context/AdminAuthContext';
+import usePageMeta from '../../hooks/usePageMeta';
 import AdminLayout from '../../components/admin/AdminLayout';
 import AdminRoute from '../../components/admin/AdminRoute';
 import Placeholder from '../Placeholder';
@@ -17,6 +18,7 @@ import AdminActivity from './AdminActivity';
  * passengers on phones never download the admin screens.
  */
 export default function AdminApp() {
+  usePageMeta({ title: 'TASHA Admin', noindex: true });
   return (
     <AdminAuthProvider>
       <Routes>

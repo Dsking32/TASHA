@@ -22,6 +22,8 @@ import RescheduleBooking from './pages/RescheduleBooking';
 import Profile from './pages/Profile';
 import Placeholder from './pages/Placeholder';
 import ManageBooking from './pages/ManageBooking';
+import RoutesIndex from './pages/RoutesIndex';
+import RoutePage from './pages/RoutePage';
 
 // The admin panel is its own bundle: passengers never download it.
 const AdminApp = lazy(() => import('./pages/admin/AdminApp'));
@@ -57,6 +59,8 @@ export default function App() {
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="/search" element={<SearchResults />} />
+        <Route path="/routes" element={<RoutesIndex />} />
+        <Route path="/routes/:slug" element={<RoutePage />} />
         <Route path="/share/:token" element={<SharedRide />} />
 
         {/* Booking: open to signed-in users and guests (guest access uses a per-booking token) */}

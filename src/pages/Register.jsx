@@ -5,9 +5,11 @@ import { sendVerificationToken } from '../api/auth';
 import Field from '../components/ui/Field';
 import Button from '../components/ui/Button';
 import AuthShell from '../components/layout/AuthShell';
-import { PHOTOS } from '../constants/images';
+import { PHOTOS } from '../constants/images';
+import usePageMeta from '../hooks/usePageMeta';
 
 export default function Register() {
+  usePageMeta({ title: 'Create an account | TASHA', description: 'Create a free TASHA account to keep your bus bookings and tickets in one place.', path: '/register' });
   const { register } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();

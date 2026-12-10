@@ -22,7 +22,8 @@ import LiquidGlass from '../components/ui/LiquidGlass';
 import { img, vehiclePhoto } from '../constants/images';
 import { guestBookings } from '../utils/guestBookings';
 import { bookingStatusLabel } from '../constants/bookingStatus';
-import { nearText } from '../utils/places';
+import { nearText } from '../utils/places';
+import usePageMeta from '../hooks/usePageMeta';
 
 function money(n) {
   const num = Number(n);
@@ -35,6 +36,7 @@ function formatDay(dateStr) {
 }
 
 export default function BookingDetail() {
+  usePageMeta({ title: 'Your booking | TASHA', noindex: true });
   const { id } = useParams();
   const location = useLocation();
   const navigate = useNavigate();

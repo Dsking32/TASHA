@@ -9,7 +9,8 @@ import CheckoutGate from '../components/booking/CheckoutGate';
 import useCheckoutStage from '../hooks/useCheckoutStage';
 import { useAuth } from '../context/AuthContext';
 import { guestBookings } from '../utils/guestBookings';
-import FormSection from '../components/booking/FormSection';
+import FormSection from '../components/booking/FormSection';
+import usePageMeta from '../hooks/usePageMeta';
 
 const MAX_PASSENGERS = 10;
 
@@ -56,6 +57,7 @@ const AGE_GROUPS = [
 ];
 
 export default function BookTrip() {
+  usePageMeta({ title: 'Book your seats | TASHA', noindex: true });
   const { scheduleId } = useParams();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();

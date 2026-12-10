@@ -3,9 +3,11 @@ import { useAuth } from '../context/AuthContext';
 import { editProfile } from '../api/profile';
 import Field from '../components/ui/Field';
 import Button from '../components/ui/Button';
-import PageHeader from '../components/ui/PageHeader';
+import PageHeader from '../components/ui/PageHeader';
+import usePageMeta from '../hooks/usePageMeta';
 
 export default function Profile() {
+  usePageMeta({ title: 'Your profile | TASHA', noindex: true });
   const { user, refreshProfile } = useAuth();
   const [form, setForm] = useState({
     first_name: user?.first_name || '',
