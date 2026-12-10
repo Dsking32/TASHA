@@ -14,6 +14,9 @@ const dayLabel = (dateStr) => {
   return new Date(`${dateStr}T00:00:00`).toLocaleDateString('en-NG', { weekday: 'short', day: 'numeric', month: 'short' });
 };
 
+// Departures shown before "Show more".
+const FIRST_TRIPS = 8;
+
 function groupByDay(trips) {
   const days = new Map();
   trips.forEach((t) => days.set(t.date, [...(days.get(t.date) || []), t]));
@@ -40,10 +43,12 @@ export default function RoutePage() {
   const { slug } = useParams();
   const [route, setRoute] = useState(null);
   const [state, setState] = useState('loading');
+  const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
     let live = true;
     setState('loading');
+    setShowAll(false);
     getRoute(slug)
       .then((res) => {
         if (!live) return;
@@ -100,6 +105,7 @@ export default function RoutePage() {
   const to = route.to.name;
   const firstTrip = route.upcoming[0];
   const faqs = routeFaqs(route);
+  const shown = showAll ? route.upcoming : route.upcoming.slice(0, FIRST_TRIPS);
 
   return (
     <div className="px-3 pb-6 pt-4 sm:px-6">
@@ -155,7 +161,7 @@ export default function RoutePage() {
             </div>
           ) : (
             <div className="mt-5 space-y-6">
-              {groupByDay(route.upcoming).map(([date, trips]) => (
+              {groupByDay(shown).map(([date, trips]) => (
                 <div key={date}>
                   <h3 className="text-sm font-bold uppercase tracking-wide text-slate">{dayLabel(date)}</h3>
                   <ul className="mt-2 divide-y divide-asphalt/8">
@@ -182,12 +188,21 @@ export default function RoutePage() {
                   </ul>
                 </div>
               ))}
+              {route.upcoming.length > shown.length && (
+                <button
+                  type="button"
+                  onClick={() => setShowAll(true)}
+                  className="w-full cursor-pointer rounded-full bg-paper-dim px-5 py-3 text-sm font-bold text-asphalt transition-colors hover:bg-sky-soft hover:text-danfo"
+                >
+                  Show {route.upcoming.length - shown.length} more departures
+                </button>
+              )}
             </div>
           )}
         </section>
 
         {/* Terminals */}
-        <aside className="space-y-6">
+        <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
           <section aria-labelledby="terminals-heading" className="rounded-3xl bg-white p-6 ring-1 ring-asphalt/8">
             <h2 id="terminals-heading" className="font-display text-xl font-bold text-asphalt">Where you board and arrive</h2>
             <dl className="mt-4 space-y-4 text-sm">
