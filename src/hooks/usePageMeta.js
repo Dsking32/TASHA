@@ -25,14 +25,15 @@ function apply({ title, description, image, path, noindex, jsonLd }) {
   upsert('meta[name="twitter:description"]', 'meta', { name: 'twitter:description', content: description });
   upsert('meta[name="twitter:image"]', 'meta', { name: 'twitter:image', content: image });
 
-  document.getElementById('page-jsonld')?.remove();
-  if (jsonLd) {
+  // Replaces the build-time copy (scripts/prerender.mjs) as well as our own.
+  document.head.querySelectorAll('script[data-page-jsonld]').forEach((el) => el.remove());
+  [].concat(jsonLd || []).forEach((data) => {
     const script = document.createElement('script');
     script.type = 'application/ld+json';
-    script.id = 'page-jsonld';
-    script.textContent = JSON.stringify(jsonLd);
+    script.dataset.pageJsonld = '';
+    script.textContent = JSON.stringify(data);
     document.head.appendChild(script);
-  }
+  });
 }
 
 /**
